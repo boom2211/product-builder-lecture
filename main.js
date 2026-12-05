@@ -12,6 +12,7 @@ const CATEGORY_STYLE = {
   '릴스 기획·분석': { icon: '📱', color: 'orange' },
   '블로그 자동화': { icon: '✍️', color: 'green' },
   'Claude Code 활용': { icon: '🤖', color: 'violet' },
+  'AI 도구 가이드': { icon: '🧭', color: 'teal' },
   'AI 자료 모음': { icon: '📚', color: 'blue' },
   '확인 필요': { icon: '🔍', color: 'slate' }
 };
