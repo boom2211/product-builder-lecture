@@ -162,7 +162,7 @@ function countUp(el, target) {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  themeToggle.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+  themeToggle.setAttribute('aria-checked', String(theme === 'dark'));
 }
 
 themeToggle.addEventListener('click', () => {

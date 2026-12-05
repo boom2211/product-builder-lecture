@@ -148,7 +148,7 @@ body {
 .topbar-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
 .nav-link {
@@ -164,22 +164,26 @@ body {
 }
 
 .theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(250, 250, 249, 0.14);
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.36);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* 히어로는 항상 어두워서 테마를 바꿔도 변화가 없으므로, 히어로를 지난 뒤에만 토글을 보여준다 */
+  transition: background 0.25s ease, opacity 0.3s, transform 0.3s, visibility 0.3s;
 }
 
-.theme-toggle:hover { border-color: #ff7a35; }
+/* 켜짐(다크 모드) = iOS 초록 */
+.theme-toggle[aria-checked="true"] { background: #34c759; }
 
-/* 히어로는 항상 어두워서 테마를 바꿔도 변화가 없으므로, 히어로를 지난 뒤에만 토글을 보여준다 */
-.theme-toggle {
-  transition: opacity 0.3s, transform 0.3s, visibility 0.3s, border-color 0.2s;
+.theme-toggle:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 3px;
 }
 
 body:not(.past-hero) .theme-toggle {
@@ -188,19 +192,40 @@ body:not(.past-hero) .theme-toggle {
   transform: translateX(8px);
 }
 
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* iOS 스위치 손잡이: 살짝 튕기듯 미끄러지고, 누르는 동안엔 옆으로 늘어난다 */
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), width 0.2s ease;
 }
 
-.icon-sun { display: none; }
-[data-theme="dark"] .icon-sun { display: block; }
-[data-theme="dark"] .icon-moon { display: none; }
+.theme-toggle[aria-checked="true"] .switch-knob { transform: translateX(20px); }
+.theme-toggle:active .switch-knob { width: 32px; }
+.theme-toggle[aria-checked="true"]:active .switch-knob { transform: translateX(14px); }
+
+.switch-knob svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #8e8e93;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  grid-area: 1 / 1;
+  transition: opacity 0.2s;
+}
+
+.switch-knob .icon-moon { fill: #8e8e93; stroke: none; opacity: 0; }
+.theme-toggle[aria-checked="true"] .icon-moon { opacity: 1; }
+.theme-toggle[aria-checked="true"] .icon-sun { opacity: 0; }
 
 /* 히어로를 지나면 라이트 테마에서는 헤더도 밝게 */
 :root[data-theme="light"] .past-hero .topbar {
@@ -212,10 +237,6 @@ body:not(.past-hero) .theme-toggle {
 :root[data-theme="light"] .past-hero .nav-link {
   background: var(--ink);
   color: var(--bg);
-}
-
-:root[data-theme="light"] .past-hero .theme-toggle {
-  border-color: var(--line);
 }
 
 .topbar,
