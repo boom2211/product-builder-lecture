@@ -118,5 +118,13 @@
     "source": "플랫폼트리",
     "url": "https://surf-push-7ae.notion.site/20-3ff55393f0f381d38d15c0c33644f3c4",
     "added": "2026-12-05"
+  },
+  {
+    "category": "블로그 자동화",
+    "title": "네이버 블로그 자동 작성 툴 제작 프롬프트 (범용)",
+    "description": "사진과 메모 한 줄로 네이버 SEO 공식을 적용한 글을 쓰고 임시저장까지 하는 툴을 Claude Code로 만드는 프롬프트. API 요금 없이 구독만으로 동작.",
+    "source": "노션 자료",
+    "url": "https://app.notion.com/p/3c9bc8af735e8176970bf2d6070130eb",
+    "added": "2026-12-05"
   }
 ]
