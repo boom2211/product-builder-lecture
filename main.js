@@ -5,7 +5,6 @@ const totalEl = document.getElementById('total');
 const catTotalEl = document.getElementById('catTotal');
 const readoutEl = document.getElementById('readout');
 const listTitleEl = document.getElementById('listTitle');
-const themeToggle = document.getElementById('themeToggle');
 const heroEl = document.getElementById('hero');
 const depthEl = document.getElementById('depth');
 
@@ -116,7 +115,6 @@ function onScroll() {
   window.heroProgress = heroP;
   heroEl.style.setProperty('--p', heroP.toFixed(3));
   depthEl.textContent = heroP.toFixed(2);
-  document.body.classList.toggle('past-hero', window.scrollY > heroEl.offsetHeight - 60);
 
   const max = document.documentElement.scrollHeight - window.innerHeight;
   document.documentElement.style.setProperty('--scroll', max > 0 ? (window.scrollY / max).toFixed(3) : 0);
@@ -160,25 +158,13 @@ function countUp(el, target) {
   requestAnimationFrame(step);
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  themeToggle.setAttribute('aria-checked', String(theme === 'dark'));
-}
-
-themeToggle.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', next); } catch (e) {}
-  applyTheme(next);
-});
-
-applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-
 tabsEl.addEventListener('click', (e) => {
   const tab = e.target.closest('.tab');
   if (!tab) return;
   current = tab.dataset.cat;
   renderTabs();
   renderList();
+  onScroll();
 });
 
 onScroll();

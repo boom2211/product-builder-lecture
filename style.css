@@ -1,28 +1,4 @@
 :root {
-  --bg: #f4f2ee;
-  --surface: #fbfaf8;
-  --ink: #161412;
-  --muted: #6e6862;
-  --faint: #9a938c;
-  --line: rgba(22, 20, 18, 0.1);
-  --card: #ffffff;
-  --card-line: rgba(22, 20, 18, 0.12);
-  --card-shadow: 0 1px 2px rgba(22, 20, 18, 0.04), 0 8px 24px rgba(22, 20, 18, 0.06);
-  --accent: #e2531a;
-  --glow: rgba(226, 83, 26, 0.5);
-
-  /* 카테고리 색상 */
-  --indigo: #4f46e5;
-  --pink: #db2777;
-  --orange: #ea580c;
-  --green: #059669;
-  --violet: #7c3aed;
-  --blue: #2563eb;
-  --slate: #64748b;
-  --teal: #0891b2;
-}
-
-:root[data-theme="dark"] {
   --bg: #110f0d;
   --surface: #171512;
   --ink: #fafaf9;
@@ -35,6 +11,7 @@
   --accent: #ff7a35;
   --glow: rgba(255, 122, 53, 0.7);
 
+  /* 카테고리 색상 */
   --indigo: #a5b4fc;
   --pink: #f9a8d4;
   --orange: #fdba74;
@@ -163,87 +140,6 @@ body {
   text-decoration: none;
 }
 
-.theme-toggle {
-  position: relative;
-  flex: none;
-  width: 50px;
-  height: 30px;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: rgba(120, 120, 128, 0.36);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  /* 히어로는 항상 어두워서 테마를 바꿔도 변화가 없으므로, 히어로를 지난 뒤에만 토글을 보여준다 */
-  transition: background 0.25s ease, opacity 0.3s, transform 0.3s, visibility 0.3s;
-}
-
-/* 켜짐(다크 모드) = iOS 초록 */
-.theme-toggle[aria-checked="true"] { background: #34c759; }
-
-.theme-toggle:focus-visible {
-  outline: 2px solid #0a84ff;
-  outline-offset: 3px;
-}
-
-body:not(.past-hero) .theme-toggle {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(8px);
-}
-
-/* iOS 스위치 손잡이: 살짝 튕기듯 미끄러지고, 누르는 동안엔 옆으로 늘어난다 */
-.switch-knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06);
-  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), width 0.2s ease;
-}
-
-.theme-toggle[aria-checked="true"] .switch-knob { transform: translateX(20px); }
-.theme-toggle:active .switch-knob { width: 32px; }
-.theme-toggle[aria-checked="true"]:active .switch-knob { transform: translateX(14px); }
-
-.switch-knob svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: #8e8e93;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  grid-area: 1 / 1;
-  transition: opacity 0.2s;
-}
-
-.switch-knob .icon-moon { fill: #8e8e93; stroke: none; opacity: 0; }
-.theme-toggle[aria-checked="true"] .icon-moon { opacity: 1; }
-.theme-toggle[aria-checked="true"] .icon-sun { opacity: 0; }
-
-/* 히어로를 지나면 라이트 테마에서는 헤더도 밝게 */
-:root[data-theme="light"] .past-hero .topbar {
-  color: var(--ink);
-  background: rgba(244, 242, 238, 0.78);
-  border-bottom-color: var(--line);
-}
-
-:root[data-theme="light"] .past-hero .nav-link {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.topbar,
-.nav-link {
-  transition: background 0.3s, color 0.3s, border-color 0.3s;
-}
-
 @media (max-width: 520px) {
   .logo { font-size: 14px; }
   .nav-link { display: none; }
@@ -253,7 +149,7 @@ body:not(.past-hero) .theme-toggle {
 .hero-track {
   --p: 0;
   position: relative;
-  height: 220vh;
+  height: 280vh;
   background: #110f0d;
   color: #fafaf9;
 }
@@ -279,7 +175,7 @@ body:not(.past-hero) .theme-toggle {
   position: absolute;
   inset: 0;
   background: #110f0d;
-  opacity: clamp(0, calc((var(--p) - 0.86) * 7), 1);
+  opacity: clamp(0, calc((var(--p) - 0.66) * 7), 1);
   pointer-events: none;
 }
 
@@ -448,15 +344,25 @@ body:not(.past-hero) .theme-toggle {
 
 @media (max-width: 767px) {
   .ticks { display: none; }
-  .statement { padding: 96px 0 24px; }
   .statement-sub { font-size: 15px; }
   .hero-copy p { font-size: 15px; }
 }
 
 /* 문장 섹션 */
-.statement {
-  padding: 120px 0 40px;
+/* 블랙홀을 통과한 뒤 화면 가운데에서 흐릿하게 나타나 또렷해지며 떠오르는 제목 (--p 0.78 → 0.92) */
+.hero-next {
+  --t: clamp(0, calc((var(--p) - 0.78) * 7), 1);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
   text-align: center;
+  opacity: var(--t);
+  filter: blur(calc((1 - var(--t)) * 14px));
+  transform: translateY(calc((1 - var(--t)) * 60px));
+  will-change: opacity, filter, transform;
+  pointer-events: none;
 }
 
 .statement-title {
@@ -473,11 +379,13 @@ body:not(.past-hero) .theme-toggle {
   max-width: 560px;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--muted);
+  color: #a6a09b;
 }
 
 /* 링크 목록: 얇은 선으로 둘러싼 프레임 */
 .library {
+  /* 카드가 적은 탭을 골라도 페이지가 짧아져 스크롤이 히어로로 밀려나지 않게 */
+  min-height: 100vh;
   padding: 80px 0 120px;
 }
 
