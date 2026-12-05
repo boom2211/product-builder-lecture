@@ -64,7 +64,7 @@
 
     // 궤도를 따라 길게 늘어난 가는 빛줄기: 반지름 방향으로는 촘촘하고, 각도 방향으로는 길다
     float filaments(float r, float a) {
-      float warp = fbm(vec2(r * 2.5, a * 1.5)) * 5.0;
+      float warp = fbm(vec2(r * 2.5, a * 1.5) + vec2(0.0, uTime * 0.05)) * 5.0;
       float base = fbm(vec2(r * 6.0 + warp * 0.4, a * 1.2));
       float strand = 1.0 - abs(noise(vec2(r * 24.0 + warp, a * 2.0)) * 2.0 - 1.0);
       float fine = 1.0 - abs(noise(vec2(r * 52.0 + warp * 1.7, a * 2.5)) * 2.0 - 1.0);
@@ -86,7 +86,7 @@
 
       // 각도가 π에서 -π로 넘어가는 이음매: 그 직전 구간에서만 한 바퀴 앞의 값과 섞어 이어 붙인다
       float a = atan(p.z, p.x);
-      float aa = a + uTime * 1.1 / pow(r, 1.5);
+      float aa = a + uTime * 1.6 / pow(r, 1.5);
       float n = filaments(r, aa);
       float seam = smoothstep(2.4, 3.14159265, a);
       if (seam > 0.0) n = mix(n, filaments(r, aa - TAU), seam);
