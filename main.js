@@ -8,7 +8,6 @@ const listTitleEl = document.getElementById('listTitle');
 const themeToggle = document.getElementById('themeToggle');
 const heroEl = document.getElementById('hero');
 const depthEl = document.getElementById('depth');
-const sourcesEl = document.getElementById('sources');
 
 // 카테고리별 아이콘과 색상. 새 카테고리는 여기에 추가하고, 없으면 기본값을 쓴다
 const CATEGORY_STYLE = {
@@ -82,13 +81,6 @@ function renderList() {
   `).join('');
 
   observeReveals();
-}
-
-// 자료 출처를 흐르는 띠로. 끊김 없이 돌도록 목록을 두 번 이어 붙인다
-function renderSources() {
-  const sources = [...new Set(links.map((l) => l.source).filter(Boolean))];
-  const items = sources.map((s) => `<span class="marquee-item">${escapeHtml(s)}</span>`).join('');
-  sourcesEl.innerHTML = items + items;
 }
 
 // 화면에 들어온 요소에 등장 효과를 준다
@@ -182,7 +174,6 @@ fetch('links.json')
     totalEl.textContent = links.length;
     catTotalEl.textContent = categoriesOf(links).length;
     countUp(readoutEl, links.length);
-    renderSources();
     renderTabs();
     renderList();
   })

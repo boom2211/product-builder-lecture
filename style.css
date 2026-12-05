@@ -218,7 +218,7 @@ body {
   position: absolute;
   inset: 0;
   background: #110f0d;
-  opacity: clamp(0, calc((var(--p) - 0.6) * 2.5), 1);
+  opacity: clamp(0, calc((var(--p) - 0.86) * 7), 1);
   pointer-events: none;
 }
 
@@ -394,57 +394,6 @@ body {
   font-size: 17px;
   line-height: 1.6;
   color: var(--muted);
-}
-
-.marquee-frame { margin-top: 80px; }
-
-.marquee {
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 20px 0 22px;
-  overflow: hidden;
-  text-align: left;
-}
-
-.marquee-label {
-  margin: 0 0 14px;
-  padding: 0 20px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-right: 48px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.marquee-item::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
 }
 
 /* 링크 목록: 얇은 선으로 둘러싼 프레임 */

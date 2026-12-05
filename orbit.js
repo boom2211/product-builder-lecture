@@ -2,7 +2,8 @@
 // 스크롤 진행도(window.heroProgress, 0~1)에 따라 고리 안으로 다가가듯 확대된다
 (function () {
   const canvas = document.getElementById('orbitCanvas');
-  if (!canvas) return;
+  // WebGL 블랙홀(blackhole.js)이 그리고 있으면 이 2D 버전은 쉰다
+  if (!canvas || canvas.dataset.engine === 'webgl') return;
   const ctx = canvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
