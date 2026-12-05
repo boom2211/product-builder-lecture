@@ -386,7 +386,7 @@ body {
   }
   .hero-title { text-shadow: none; }
   /* 설명 문구가 밝은 원반과 겹치지 않게 블랙홀을 위로 올리고, 글자 뒤를 살짝 어둡게 */
-  .orbit-canvas { top: -11%; }
+  .orbit-canvas { top: -16%; height: 116%; }
   .hero-copy p { text-shadow: 0 1px 12px rgba(17, 15, 13, 0.95), 0 0 2px rgba(17, 15, 13, 0.9); }
   .hero-readout { display: none; }
   .hero-inner { padding-bottom: 64px; }
@@ -430,7 +430,7 @@ body {
 .statement-title {
   margin: 0 auto 20px;
   max-width: 900px;
-  font-size: clamp(32px, 5.2vw, 64px);
+  font-size: clamp(22px, 3.64vw, 45px);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -473,7 +473,7 @@ body {
 
 .library-head h2 {
   margin: 0;
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(25px, 3.5vw, 45px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;

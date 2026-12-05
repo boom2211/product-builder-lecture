@@ -35,6 +35,13 @@ function escapeHtml(str) {
   }[c]));
 }
 
+// 마지막 단어 하나만 다음 줄로 떨어지지 않게, 마지막 두 단어를 줄바꿈 없는 공백으로 붙인다
+function noWidow(text) {
+  const str = String(text);
+  const i = str.lastIndexOf(' ');
+  return i > 0 ? `${escapeHtml(str.slice(0, i))}&nbsp;${escapeHtml(str.slice(i + 1))}` : escapeHtml(str);
+}
+
 function categoriesOf(items) {
   // CATEGORY_STYLE에 적힌 순서를 우선, 나머지는 처음 등장한 순서대로
   const known = Object.keys(CATEGORY_STYLE);
@@ -71,8 +78,8 @@ function renderList() {
         <span class="card-tag"><span class="tab-dot" aria-hidden="true"></span>${escapeHtml(l.category)}</span>
         <span class="card-arrow" aria-hidden="true">↗</span>
       </div>
-      <h3 class="card-title">${escapeHtml(l.title)}</h3>
-      <p class="card-desc">${escapeHtml(l.description)}</p>
+      <h3 class="card-title">${noWidow(l.title)}</h3>
+      <p class="card-desc">${noWidow(l.description)}</p>
       <div class="card-meta mono">
         <span>${escapeHtml(l.source || new URL(l.url).hostname.replace(/^www\./, ''))}</span>
         ${l.added ? `<time datetime="${escapeHtml(l.added)}">${escapeHtml(l.added.replace(/-/g, '.'))}</time>` : ''}

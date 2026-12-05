@@ -26,10 +26,10 @@
     uniform float uSteps;
     uniform float uIntro;
 
-    const vec3 EMBER = vec3(1.0, 0.27, 0.0);
-    const vec3 GOLD  = vec3(1.0, 0.48, 0.05);
-    const vec3 WHITE = vec3(1.0, 0.76, 0.45);
-    const vec3 ICE   = vec3(1.0, 0.86, 0.7);
+    const vec3 EMBER = vec3(1.0, 0.3, 0.04);
+    const vec3 GOLD  = vec3(1.0, 0.6, 0.2);
+    const vec3 WHITE = vec3(1.0, 0.93, 0.84);
+    const vec3 ICE   = vec3(0.82, 0.9, 1.0);
     const float DISK_IN = 2.6;
     const float DISK_OUT = 14.0;
 
@@ -87,7 +87,7 @@
       vec3 vel = normalize(vec3(-p.z, 0.0, p.x)) * sqrt(0.5 / r);
       float g = 1.0 / (1.0 - dot(vel, -rd));
       float beam = clamp(pow(g, 3.0), 0.25, 3.5);
-      col = mix(col, ICE, clamp((g - 1.0) * 0.6, 0.0, 0.2));
+      col = mix(col, ICE, clamp((g - 1.0) * 0.9, 0.0, 0.45));
       col *= beam;
 
       float glow = 3.6 * pow(heat, 1.3) + 0.35;
@@ -157,13 +157,8 @@
       col += halo * GOLD * (1.0 - p * 0.6);
 
       // 톤 매핑 + 비네트
-      // 밝기만 압축해 색이 하얗게 날아가지 않게(주황 유지), 가장 뜨거운 곳만 살짝 흰빛
-      float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-      vec3 keep = col * (1.0 - exp(-lum * 1.9)) / max(lum, 1e-4);
-      vec3 burn = 1.0 - exp(-col * 1.7);
-      col = mix(keep, burn, 0.25);
-      col = min(col, vec3(1.0));
-      col = pow(col, vec3(0.95));
+      col = 1.0 - exp(-col * 1.7);
+      col = pow(col, vec3(0.92));
       col *= 1.0 - 0.35 * dot(uv * 0.5, uv * 0.5);
       // 배경색(#110f0d)에 맞춘 바닥
       col = max(col, vec3(0.066, 0.059, 0.051) * (1.0 - p));
@@ -260,6 +255,8 @@
   }
 
   window.addEventListener('resize', resize);
+  // Safari는 CSS가 적용되기 전에 스크립트가 돌 수 있어, 캔버스의 실제 표시 크기가 바뀔 때마다 다시 잰다
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   window.addEventListener('pointermove', (e) => {
     pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.ty = -((e.clientY / window.innerHeight) * 2 - 1);
