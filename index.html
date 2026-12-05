@@ -3,80 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>행운의 로또 번호 추천</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI 공부 링크 모음</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
 </head>
-
 <body>
-  <div class="floating-balls" aria-hidden="true">
-    <span class="floating-ball yellow">7</span>
-    <span class="floating-ball blue">14</span>
-    <span class="floating-ball red">23</span>
-    <span class="floating-ball gray">32</span>
-    <span class="floating-ball green">41</span>
-    <span class="floating-ball yellow">10</span>
-    <span class="floating-ball blue">18</span>
-  </div>
-
-  <div class="container">
-    <div class="topbar">
-      <div class="logo">LUCKY LOTTO</div>
-      <button class="theme-toggle" id="themeToggle" type="button"
-              aria-label="다크 모드로 전환" aria-pressed="false">
-        🌙 다크 모드
-      </button>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/">AI 공부 노트</a>
+      <span class="topbar-meta">인스타에서 모은 링크</span>
     </div>
+  </header>
 
-    <h1>오늘의 행운 번호</h1>
-
-    <p class="subtitle">
-      당신의 행운을 위한 로또 번호를 추천해 드립니다.<br>
-      버튼을 눌러 새로운 번호를 확인해 보세요!
-    </p>
-
-    <div class="lotto-balls" id="lottoBalls">
-      <div class="empty-message">아래 버튼을 눌러주세요!</div>
-    </div>
-
-    <button class="recommend-btn" onclick="generateLotto()">
-      ✨ 로또 번호 추천받기
-    </button>
-
-    <button class="recommend-btn sub-btn" onclick="generateMultiple()">
-      5개 조합 한 번에 추천받기
-    </button>
-
-    <div class="history" id="history">
-      <h3>최근 추천 번호</h3>
-      <div id="historyList">
-        <p style="font-size:13px;color:#bbb;">아직 추천 기록이 없습니다.</p>
-      </div>
-    </div>
-
-    <p class="notice">
-      ※ 본 서비스는 무작위 번호 추천 서비스입니다.<br>
-      당첨을 보장하지 않으며, 로또 구매는 신중하게 해주세요.
-    </p>
-
-    <p class="notice"><a href="partnership.html">제휴 문의</a></p>
-
-    <section class="comments">
-      <div id="disqus_thread"></div>
-      <script>
-        var disqus_config = function () {
-          this.page.url = window.location.origin + window.location.pathname;
-          this.page.identifier = 'lotto-main';
-        };
-        (function () {
-          var d = document, s = d.createElement('script');
-          s.src = 'https://lotto-c4x1tjnq45.disqus.com/embed.js';
-          s.setAttribute('data-timestamp', +new Date());
-          (d.head || d.body).appendChild(s);
-        })();
-      </script>
-      <noscript>댓글을 보려면 JavaScript를 켜 주세요. <a href="https://disqus.com/?ref_noscript">Disqus</a></noscript>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">The Link Library</p>
+      <h1>저장만 하고 잊어버린 AI 자료,<br>여기 다 모아둠</h1>
+      <p class="hero-sub">인플루언서들이 공유한 링크를 주제별로 정리했어요.<br>제목을 누르면 원본으로 이동합니다.</p>
     </section>
-  </div>
+
+    <section class="filters" aria-label="카테고리">
+      <div class="filters-head">
+        <span class="filters-label">카테고리</span>
+        <span class="result-count"><strong id="count">0</strong>개</span>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+    </section>
+
+    <section class="grid" id="list" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">개인 학습용으로 모은 링크입니다. 각 자료의 저작권은 원작자에게 있어요.</div>
+  </footer>
 </body>
 </html>
