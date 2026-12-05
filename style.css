@@ -65,8 +65,31 @@ body {
   font-family: Geist, 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* 한국어는 글자 중간이 아니라 단어 단위로 줄바꿈 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
   overflow-x: hidden;
   transition: background 0.3s, color 0.3s;
+}
+
+/* 문장이 여러 줄이 될 때 줄 길이를 고르게 */
+.hero-copy p,
+.statement-title,
+.statement-sub,
+.card-title,
+.card-desc {
+  text-wrap: pretty;
+}
+
+.hero-copy p,
+.statement-title,
+.statement-sub {
+  text-wrap: balance;
+}
+
+/* PC에서만 쓰는 줄바꿈: 모바일에서는 문장이 자연스럽게 이어지게 */
+@media (max-width: 767px) {
+  .br-desktop { display: none; }
 }
 
 .mono {
@@ -362,6 +385,9 @@ body {
     background: rgba(17, 15, 13, 0.88);
   }
   .hero-title { text-shadow: none; }
+  /* 설명 문구가 밝은 원반과 겹치지 않게 블랙홀을 위로 올리고, 글자 뒤를 살짝 어둡게 */
+  .orbit-canvas { top: -11%; }
+  .hero-copy p { text-shadow: 0 1px 12px rgba(17, 15, 13, 0.95), 0 0 2px rgba(17, 15, 13, 0.9); }
   .hero-readout { display: none; }
   .hero-inner { padding-bottom: 64px; }
 }
@@ -390,6 +416,9 @@ body {
 
 @media (max-width: 767px) {
   .ticks { display: none; }
+  .statement { padding: 96px 0 24px; }
+  .statement-sub { font-size: 15px; }
+  .hero-copy p { font-size: 15px; }
 }
 
 /* 문장 섹션 */
