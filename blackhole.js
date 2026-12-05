@@ -118,9 +118,12 @@
       // 세로로 긴 모바일 화면에서는 블랙홀이 글자를 덮지 않도록 카메라를 조금 뒤로
       float rest = uRes.x < uRes.y ? 19.5 : 15.0;
       float dist = mix(rest + 9.0, rest, uIntro);
-      dist = mix(dist, 1.15, pow(p, 1.35));
+      // 스크롤하면 블랙홀 중심(검은 그림자)으로 다가가며 망원 렌즈처럼 확대된다.
+      // 그림자가 점점 커져 화면을 검게 채우고, 원반이 그림자를 가리지 않도록 위에서 내려다보는 각도로 바뀐다
+      dist = mix(dist, 6.0, p);
+      float zoom = exp(p * 2.3);
       float yaw = uPointer.x * 0.12 + uTime * 0.01;
-      float pitch = 0.105 + uPointer.y * 0.04 + p * 0.05;
+      float pitch = mix(0.105, 1.2, smoothstep(0.1, 0.7, p)) + uPointer.y * 0.04 * (1.0 - p);
       vec3 ro = dist * vec3(sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch));
       vec3 fw = normalize(-ro);
       vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
@@ -129,7 +132,7 @@
       float roll = -0.05;
       vec3 rt2 = rt * cos(roll) + up * sin(roll);
       vec3 up2 = up * cos(roll) - rt * sin(roll);
-      vec3 rd = normalize(fw * 1.35 + rt2 * uv.x + up2 * uv.y);
+      vec3 rd = normalize(fw * 1.35 * zoom + rt2 * uv.x + up2 * uv.y);
 
       vec3 pos = ro;
       vec3 dir = rd;
@@ -172,7 +175,7 @@
       }
 
       col += trans * (stars(dir) * (1.0 - p) + vec3(0.016, 0.012, 0.01));
-      col += halo * vec3(1.0, 0.8, 0.55) * (1.0 - p * 0.6);
+      col += halo * vec3(1.0, 0.8, 0.55) * trans;
 
       // 톤 매핑: 밝은 곳은 흰빛으로 타오르되 채도는 살린다
       col = 1.0 - exp(-col * 1.5);
@@ -183,7 +186,7 @@
       col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;
       col *= 1.0 - 0.35 * dot(uv * 0.5, uv * 0.5);
       // 배경색(#110f0d)에 맞춘 바닥
-      col = max(col, vec3(0.066, 0.059, 0.051) * (1.0 - p));
+      col = max(col, vec3(0.066, 0.059, 0.051));
       gl_FragColor = vec4(col, 1.0);
     }
   `;
