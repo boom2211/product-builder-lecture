@@ -99,7 +99,7 @@
 
       // 카메라: 처음엔 멀리서 다가오고(uIntro), 스크롤하면 지평선까지 들어간다
       float p = uProgress;
-      float dist = mix(40.0, 16.5, uIntro);
+      float dist = mix(26.0, 16.5, uIntro);
       dist = mix(dist, 1.15, pow(p, 1.35));
       float yaw = uPointer.x * 0.12 + uTime * 0.01;
       float pitch = 0.105 + uPointer.y * 0.04 + p * 0.05;
@@ -217,7 +217,7 @@
     const t = (now - start) / 1000;
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
-    const intro = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(1, t / 2.8), 3);
+    const intro = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(1, t / 1.1), 3);
     gl.uniform2f(u.uRes, canvas.width, canvas.height);
     gl.uniform1f(u.uTime, reduceMotion ? 0 : t);
     gl.uniform1f(u.uProgress, Math.min(1, Math.max(0, window.heroProgress || 0)));
