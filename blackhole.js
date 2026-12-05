@@ -25,6 +25,7 @@
     uniform vec2 uPointer;
     uniform float uSteps;
     uniform float uIntro;
+    uniform float uDetail;     // 가는 빛줄기 세기 (작은 화면에선 낮춰 자글거림 방지)
 
     const vec3 EMBER = vec3(0.95, 0.32, 0.03);
     const vec3 GOLD  = vec3(1.0, 0.62, 0.16);
@@ -63,12 +64,14 @@
     }
 
     // 궤도를 따라 길게 늘어난 가는 빛줄기: 반지름 방향으로는 촘촘하고, 각도 방향으로는 길다
-    float filaments(float r, float a) {
+    // lod: 원반을 정면에 가깝게 볼수록 1, 비스듬히(납작하게) 볼수록 0 — 0에 가까우면 가는 줄을 흐리게 해 자글거림을 막는다
+    float filaments(float r, float a, float lod) {
       float warp = fbm(vec2(r * 2.5, a * 1.5) + vec2(0.0, uTime * 0.05)) * 5.0;
       float base = fbm(vec2(r * 6.0 + warp * 0.4, a * 1.2));
       float strand = 1.0 - abs(noise(vec2(r * 24.0 + warp, a * 2.0)) * 2.0 - 1.0);
       float fine = 1.0 - abs(noise(vec2(r * 52.0 + warp * 1.7, a * 2.5)) * 2.0 - 1.0);
-      return base * 0.75 + pow(strand, 3.0) * 0.75 + pow(fine, 6.0) * 0.3;
+      float sw = mix(0.3, 1.0, lod);
+      return base * (0.75 + (1.0 - sw) * 0.35) + pow(strand, mix(2.2, 3.0, uDetail)) * 0.75 * sw + pow(fine, 6.0) * 0.3 * uDetail * lod;
     }
 
     // 뜨거운 정도에 따른 색: 짙은 적갈색 → 주황 → 금빛 → 흰빛
@@ -87,9 +90,10 @@
       // 각도가 π에서 -π로 넘어가는 이음매: 그 직전 구간에서만 한 바퀴 앞의 값과 섞어 이어 붙인다
       float a = atan(p.z, p.x);
       float aa = a + uTime * 1.6 / pow(r, 1.5);
-      float n = filaments(r, aa);
+      float lod = smoothstep(0.04, 0.35, abs(rd.y));
+      float n = filaments(r, aa, lod);
       float seam = smoothstep(2.4, 3.14159265, a);
-      if (seam > 0.0) n = mix(n, filaments(r, aa - TAU), seam);
+      if (seam > 0.0) n = mix(n, filaments(r, aa - TAU, lod), seam);
 
       float heat = clamp(pow(DISK_IN * 1.1 / r, 1.5), 0.0, 1.0);
       vec3 col = ramp(clamp(heat + n * 0.18, 0.0, 1.0));
@@ -211,10 +215,10 @@
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
   const u = {};
-  ['uRes', 'uTime', 'uProgress', 'uPointer', 'uSteps', 'uIntro'].forEach((n) => { u[n] = gl.getUniformLocation(prog, n); });
+  ['uRes', 'uTime', 'uProgress', 'uPointer', 'uSteps', 'uIntro', 'uDetail'].forEach((n) => { u[n] = gl.getUniformLocation(prog, n); });
 
   // 무거운 셰이더라 낮은 해상도로 그리고 CSS로 키운다. 프레임이 느리면 해상도를 더 낮춘다
-  let scale = isSmall ? 0.62 : 0.8;
+  let scale = isSmall ? 0.72 : 0.8;
   const steps = isSmall ? 96 : 170;
   // 스크롤 신호가 들쭉날쭉해도 확대가 부드럽게 따라가도록 진행도를 보간한다
   let progress = 0;
@@ -231,7 +235,7 @@
     if (lastW && cw === lastW && Math.abs(ch - lastH) < 160) return;
     lastW = cw;
     lastH = ch;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 2 : 1.5);
     canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * scale));
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -251,6 +255,7 @@
     gl.uniform2f(u.uPointer, pointer.x, pointer.y);
     gl.uniform1f(u.uSteps, steps);
     gl.uniform1f(u.uIntro, intro);
+    gl.uniform1f(u.uDetail, isSmall ? 0.3 : 1.0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
