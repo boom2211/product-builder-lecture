@@ -4,104 +4,119 @@
     "title": "클로드를 영상 편집자로 만드는 도구 10가지",
     "description": "yt-dlp·Whisper·FFmpeg·Claude Shorts·모션 스킬 등 10개 도구를 상황별 사용법과 복붙 요청문으로 정리.",
     "source": "플랫폼트리",
-    "url": "https://surf-push-7ae.notion.site/10-41e55393f0f381169520e4f67e81ad6e"
+    "url": "https://surf-push-7ae.notion.site/10-41e55393f0f381169520e4f67e81ad6e",
+    "added": "2026-12-05"
   },
   {
     "category": "영상 편집·생성",
     "title": "클로드 영상편집 핵심 스킬 6가지 — 단계별 복붙 프롬프트 9개",
     "description": "Claude로 영상을 편집할 때 쓰는 핵심 스킬 6가지와 단계별로 붙여넣을 프롬프트 9개.",
     "source": "플랫폼트리",
-    "url": "https://surf-push-7ae.notion.site/6-9-40155393f0f38195b168fb73f361b978"
+    "url": "https://surf-push-7ae.notion.site/6-9-40155393f0f38195b168fb73f361b978",
+    "added": "2026-12-05"
   },
   {
     "category": "영상 편집·생성",
     "title": "한 줄로 릴스 만들기 — 클로드 코드 릴스 스킬 가이드",
     "description": "Claude Code 스킬을 깔아 요청 한 줄로 릴스 영상을 만드는 방법.",
     "source": "플랫폼트리",
-    "url": "https://surf-push-7ae.notion.site/40555393f0f381d9a02cfa29e64f2b4e"
+    "url": "https://surf-push-7ae.notion.site/40555393f0f381d9a02cfa29e64f2b4e",
+    "added": "2026-12-05"
   },
   {
     "category": "영상 편집·생성",
     "title": "Seedance 2.5 앵글 확장 프롬프트",
     "description": "삼각대로 찍은 말하기 영상 하나를 Seedance 2.5로 정면·로우·드론·오빗 등 여러 앵글 영상으로 바꾸는 프롬프트 가이드.",
     "source": "애피캣",
-    "url": "https://docs.google.com/document/d/1gNEyXcrUj02h9JMgInNZEuixcFRepIVO9rscr1_aRsg/mobilebasic"
+    "url": "https://docs.google.com/document/d/1gNEyXcrUj02h9JMgInNZEuixcFRepIVO9rscr1_aRsg/mobilebasic",
+    "added": "2026-12-05"
   },
   {
     "category": "영상 편집·생성",
     "title": "하이퍼프레임 편집 자동화 가이드",
     "description": "홍익인간의 AI 빌드 아카이브에 있는 편집 자동화 가이드. 본문은 이름·이메일을 입력해야 열려요.",
     "source": "홍익인간",
-    "url": "https://hongikman-dashboard.pages.dev/#guide/g-c9ce194ab49b"
+    "url": "https://hongikman-dashboard.pages.dev/#guide/g-c9ce194ab49b",
+    "added": "2026-12-05"
   },
   {
     "category": "릴스 기획·분석",
     "title": "클로드에 인스타 무기 붙여주기",
     "description": "Claude Code에 yt-dlp·Whisper·FFmpeg를 설치해 릴스를 받아 글로 옮기고, 훅만 잘라 유형별로 모으는 실습.",
     "source": "디립다 연구소",
-    "url": "https://deeripda-marketing-hub.vercel.app/archive/practice/claude-opensource-3"
+    "url": "https://deeripda-marketing-hub.vercel.app/archive/practice/claude-opensource-3",
+    "added": "2026-12-05"
   },
   {
     "category": "릴스 기획·분석",
     "title": "아워프로젝트 영상 구조 템플릿 DB",
     "description": "정보전달형·리뷰형 등 구조 유형별 릴스 대본 템플릿과 상황별 훅 리스트를 분야별로 골라 보는 노션 DB.",
     "source": "아워프로젝트",
-    "url": "https://teamourproject.notion.site/DB-305b1222998681f3b922dfa65539b8fa"
+    "url": "https://teamourproject.notion.site/DB-305b1222998681f3b922dfa65539b8fa",
+    "added": "2026-12-05"
   },
   {
     "category": "블로그 자동화",
     "title": "네이버 블로그, 이제 AI가 알아서 씁니다",
     "description": "ChatGPT가 인터뷰 → 글 작성 → 힉스필드 API 이미지 생성 → 발행까지 진행하는 블로그 자동화 프롬프트.",
     "source": "신영선",
-    "url": "https://yeongseon.kr/archive/3d4d86104de28018a1edc11bd09ab407.html"
+    "url": "https://yeongseon.kr/archive/3d4d86104de28018a1edc11bd09ab407.html",
+    "added": "2026-12-05"
   },
   {
     "category": "Claude Code 활용",
     "title": "Claude 고수들만 쓰는 70만 개 스킬 찾는 법",
     "description": "Claude Code에 붙여 쓸 수 있는 스킬을 찾는 방법. (본문 확인 필요)",
     "source": "플랫폼트리",
-    "url": "https://surf-push-7ae.notion.site/Claude-70-3e855393f0f381ad8b13ffa544c8aafa"
+    "url": "https://surf-push-7ae.notion.site/Claude-70-3e855393f0f381ad8b13ffa544c8aafa",
+    "added": "2026-12-05"
   },
   {
     "category": "Claude Code 활용",
     "title": "클로드 코드 무제한 토큰",
     "description": "Claude Code 토큰 사용에 관한 자료. (본문 확인 필요)",
     "source": "에이미",
-    "url": "https://app.notion.com/p/Claude-Code-3e11061c8a6381c288a4c959b84fe950"
+    "url": "https://app.notion.com/p/Claude-Code-3e11061c8a6381c288a4c959b84fe950",
+    "added": "2026-12-05"
   },
   {
     "category": "AI 자료 모음",
     "title": "게으른 빌더 무료 가이드",
     "description": "Claude Code·ChatGPT·힉스필드 등 도구별 프롬프트와 설정법을 복붙용으로 정리한 무료 가이드 98편.",
     "source": "게으른 빌더",
-    "url": "https://lazyowen.com/guides"
+    "url": "https://lazyowen.com/guides",
+    "added": "2026-12-05"
   },
   {
     "category": "AI 자료 모음",
     "title": "[타철] 구글 무료 AI 툴",
     "description": "구글이 무료로 제공하는 AI 툴 모음. (본문 확인 필요)",
     "source": "타이탄 철물점",
-    "url": "https://khrono-x.notion.site/AI-3cd1e1fbafb680d0b510e817609dbef2"
+    "url": "https://khrono-x.notion.site/AI-3cd1e1fbafb680d0b510e817609dbef2",
+    "added": "2026-12-05"
   },
   {
     "category": "확인 필요",
     "title": "Aside v1",
     "description": "노션 페이지 내용을 아직 읽지 못했어요.",
     "source": "노션",
-    "url": "https://tattered-snail-a45.notion.site/Aside-v1-3dbf7f610296809cb6ced43097543902"
+    "url": "https://tattered-snail-a45.notion.site/Aside-v1-3dbf7f610296809cb6ced43097543902",
+    "added": "2026-12-05"
   },
   {
     "category": "확인 필요",
     "title": "ranieee 노션 페이지",
     "description": "노션 페이지 내용을 아직 읽지 못했어요.",
     "source": "ranieee",
-    "url": "https://app.notion.com/p/ranieee/3f45286f570980b8a5d7edb278ec1e5b"
+    "url": "https://app.notion.com/p/ranieee/3f45286f570980b8a5d7edb278ec1e5b",
+    "added": "2026-12-05"
   },
   {
     "category": "확인 필요",
     "title": "플랫폼트리 자료 (20)",
     "description": "노션 페이지 내용을 아직 읽지 못했어요.",
     "source": "플랫폼트리",
-    "url": "https://surf-push-7ae.notion.site/20-3ff55393f0f381d38d15c0c33644f3c4"
+    "url": "https://surf-push-7ae.notion.site/20-3ff55393f0f381d38d15c0c33644f3c4",
+    "added": "2026-12-05"
   }
 ]

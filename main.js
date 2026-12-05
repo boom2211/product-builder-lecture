@@ -38,7 +38,10 @@ function renderList() {
       <span class="card-tag">${escapeHtml(l.category)}</span>
       <h2 class="card-title">${escapeHtml(l.title)}</h2>
       <p class="card-desc">${escapeHtml(l.description)}</p>
-      <span class="card-host">${escapeHtml(l.source || new URL(l.url).hostname.replace(/^www\./, ''))} ↗</span>
+      <div class="card-meta">
+        <span>${escapeHtml(l.source || new URL(l.url).hostname.replace(/^www\./, ''))} ↗</span>
+        ${l.added ? `<time datetime="${escapeHtml(l.added)}">${escapeHtml(l.added.replace(/-/g, '.'))} 추가</time>` : ''}
+      </div>
     </a>
   `).join('');
 }
@@ -54,7 +57,8 @@ tabsEl.addEventListener('click', (e) => {
 fetch('links.json')
   .then((res) => res.json())
   .then((data) => {
-    links = data;
+    // 최근에 추가한 링크가 먼저 보이도록 정렬 (같은 날짜는 파일 순서 유지)
+    links = data.sort((a, b) => (b.added || '').localeCompare(a.added || ''));
     renderTabs();
     renderList();
   })
