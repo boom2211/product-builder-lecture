@@ -26,11 +26,10 @@
     uniform float uSteps;
     uniform float uIntro;
 
-    const vec3 EMBER = vec3(1.0, 0.3, 0.04);
-    const vec3 GOLD  = vec3(1.0, 0.6, 0.2);
-    const vec3 WHITE = vec3(1.0, 0.93, 0.84);
-    const vec3 ICE   = vec3(0.82, 0.9, 1.0);
-    const float DISK_IN = 2.6;
+    const vec3 EMBER = vec3(0.95, 0.32, 0.03);
+    const vec3 GOLD  = vec3(1.0, 0.62, 0.16);
+    const float DISK_IN = 3.0;
+    const float TAU = 6.2831853;
     const float DISK_OUT = 14.0;
 
     float hash(vec2 p) {
@@ -63,35 +62,46 @@
       return s * tw * mix(vec3(1.0, 0.85, 0.7), vec3(0.75, 0.85, 1.0), hash(id + 1.3)) * (0.4 + 1.6 * fract(h * 13.0));
     }
 
+    // 궤도를 따라 길게 늘어난 가는 빛줄기: 반지름 방향으로는 촘촘하고, 각도 방향으로는 길다
+    float filaments(float r, float a) {
+      float warp = fbm(vec2(r * 2.5, a * 1.5)) * 5.0;
+      float base = fbm(vec2(r * 6.0 + warp * 0.4, a * 1.2));
+      float strand = 1.0 - abs(noise(vec2(r * 24.0 + warp, a * 2.0)) * 2.0 - 1.0);
+      float fine = 1.0 - abs(noise(vec2(r * 52.0 + warp * 1.7, a * 2.5)) * 2.0 - 1.0);
+      return base * 0.75 + pow(strand, 3.0) * 0.75 + pow(fine, 6.0) * 0.3;
+    }
+
+    // 뜨거운 정도에 따른 색: 짙은 적갈색 → 주황 → 금빛 → 흰빛
+    vec3 ramp(float h) {
+      vec3 c = mix(vec3(0.35, 0.06, 0.01), EMBER, smoothstep(0.0, 0.3, h));
+      c = mix(c, GOLD, smoothstep(0.3, 0.62, h));
+      return mix(c, vec3(1.0, 0.86, 0.6), smoothstep(0.62, 1.0, h));
+    }
+
     // 원반 위 한 점의 색과 불투명도. 안쪽일수록 빠르게 돌고(차등 회전) 뜨겁다
     vec4 disk(vec3 p, vec3 rd) {
       float r = length(p.xz);
-      float edge = smoothstep(DISK_IN - 0.25, DISK_IN + 0.5, r) * (1.0 - smoothstep(DISK_OUT * 0.55, DISK_OUT, r));
+      float edge = smoothstep(DISK_IN, DISK_IN + 0.3, r) * (1.0 - smoothstep(DISK_OUT * 0.45, DISK_OUT, r));
       if (edge <= 0.0) return vec4(0.0);
 
-      float rot = -uTime * 1.4 / pow(r, 1.5);
-      float c = cos(rot), s = sin(rot);
-      vec2 q = mat2(c, -s, s, c) * p.xz;
-      // 덩어리진 가스 위에 둘레 방향의 가는 결을 얹는다
-      float swirl = fbm(q * 1.1 + vec2(r * 0.5));
-      float fine = 0.5 + 0.5 * sin(r * 11.0 + swirl * 5.0);
-      float dens = 0.42 + 0.58 * mix(swirl * 1.3 - 0.15, fine, 0.2);
-      dens = clamp(dens, 0.0, 1.0) * edge;
+      // 각도가 π에서 -π로 넘어가는 이음매: 그 직전 구간에서만 한 바퀴 앞의 값과 섞어 이어 붙인다
+      float a = atan(p.z, p.x);
+      float aa = a + uTime * 1.1 / pow(r, 1.5);
+      float n = filaments(r, aa);
+      float seam = smoothstep(2.4, 3.14159265, a);
+      if (seam > 0.0) n = mix(n, filaments(r, aa - TAU), seam);
 
-      // 뜨거운 정도: 안쪽 흰빛 → 금빛 → 바깥 주황
-      float heat = clamp(pow(DISK_IN / r, 1.4), 0.0, 1.0);
-      vec3 col = mix(EMBER, GOLD, smoothstep(0.15, 0.55, heat));
-      col = mix(col, WHITE, smoothstep(0.55, 1.0, heat));
+      float heat = clamp(pow(DISK_IN * 1.1 / r, 1.5), 0.0, 1.0);
+      vec3 col = ramp(clamp(heat + n * 0.18, 0.0, 1.0));
 
-      // 도플러: 다가오는 쪽은 밝고 푸르게, 멀어지는 쪽은 어둡고 붉게
+      // 도플러: 다가오는 쪽은 밝게, 멀어지는 쪽은 어둡게
       vec3 vel = normalize(vec3(-p.z, 0.0, p.x)) * sqrt(0.5 / r);
       float g = 1.0 / (1.0 - dot(vel, -rd));
-      float beam = clamp(pow(g, 3.0), 0.25, 3.5);
-      col = mix(col, ICE, clamp((g - 1.0) * 0.9, 0.0, 0.45));
-      col *= beam;
+      float beam = clamp(pow(g, 2.6), 0.3, 3.0);
 
-      float glow = 3.6 * pow(heat, 1.3) + 0.35;
-      return vec4(col * glow * dens, clamp(dens * 0.95, 0.0, 0.95));
+      float dens = clamp(0.22 + n, 0.0, 1.6) * edge;
+      float bright = (0.45 + 3.0 * pow(heat, 1.3)) * beam;
+      return vec4(col * bright * dens, clamp(dens * 0.8, 0.0, 0.95));
     }
 
     void main() {
@@ -99,7 +109,9 @@
 
       // 카메라: 처음엔 멀리서 다가오고(uIntro), 스크롤하면 지평선까지 들어간다
       float p = uProgress;
-      float dist = mix(26.0, 16.5, uIntro);
+      // 세로로 긴 모바일 화면에서는 블랙홀이 글자를 덮지 않도록 카메라를 조금 뒤로
+      float rest = uRes.x < uRes.y ? 19.5 : 15.0;
+      float dist = mix(rest + 9.0, rest, uIntro);
       dist = mix(dist, 1.15, pow(p, 1.35));
       float yaw = uPointer.x * 0.12 + uTime * 0.01;
       float pitch = 0.105 + uPointer.y * 0.04 + p * 0.05;
@@ -142,23 +154,27 @@
         }
 
         // 광자 구(r = 1.5) 근처의 빛 번짐
-        halo += exp(-pow((r - 1.55) * 3.0, 2.0)) * dt * 0.06;
+        halo += exp(-pow((r - 1.5) * 9.0, 2.0)) * dt * 0.16;
         // 원반 위아래로 퍼지는 뜨거운 가스 안개
         float rr = length(pos.xz);
         float haze = exp(-pos.y * pos.y * 3.0)
           * smoothstep(DISK_IN - 0.6, DISK_IN + 1.2, rr) * (1.0 - smoothstep(5.0, DISK_OUT, rr))
           * pow(DISK_IN / max(rr, 1.0), 1.6);
-        col += trans * mix(EMBER, GOLD, 0.5) * haze * dt * 0.07;
+        col += trans * EMBER * haze * dt * 0.018;
         pos = npos;
         if (r > 70.0 && dot(pos, dir) > 0.0) break;
       }
 
       col += trans * (stars(dir) * (1.0 - p) + vec3(0.016, 0.012, 0.01));
-      col += halo * GOLD * (1.0 - p * 0.6);
+      col += halo * vec3(1.0, 0.8, 0.55) * (1.0 - p * 0.6);
 
-      // 톤 매핑 + 비네트
-      col = 1.0 - exp(-col * 1.7);
-      col = pow(col, vec3(0.92));
+      // 톤 매핑: 밝은 곳은 흰빛으로 타오르되 채도는 살린다
+      col = 1.0 - exp(-col * 1.5);
+      float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = clamp(mix(vec3(lum), col, 1.18), 0.0, 1.0);
+      col = pow(col, vec3(0.9));
+      // 줄무늬(밴딩) 방지용 미세 노이즈
+      col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;
       col *= 1.0 - 0.35 * dot(uv * 0.5, uv * 0.5);
       // 배경색(#110f0d)에 맞춘 바닥
       col = max(col, vec3(0.066, 0.059, 0.051) * (1.0 - p));
@@ -198,7 +214,7 @@
   ['uRes', 'uTime', 'uProgress', 'uPointer', 'uSteps', 'uIntro'].forEach((n) => { u[n] = gl.getUniformLocation(prog, n); });
 
   // 무거운 셰이더라 낮은 해상도로 그리고 CSS로 키운다. 프레임이 느리면 해상도를 더 낮춘다
-  let scale = isSmall ? 0.5 : 0.6;
+  let scale = isSmall ? 0.62 : 0.8;
   const steps = isSmall ? 96 : 170;
   // 스크롤 신호가 들쭉날쭉해도 확대가 부드럽게 따라가도록 진행도를 보간한다
   let progress = 0;
@@ -215,7 +231,7 @@
     if (lastW && cw === lastW && Math.abs(ch - lastH) < 160) return;
     lastW = cw;
     lastH = ch;
-    const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * scale));
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
