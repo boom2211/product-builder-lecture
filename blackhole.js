@@ -199,7 +199,10 @@
 
   // 무거운 셰이더라 낮은 해상도로 그리고 CSS로 키운다. 프레임이 느리면 해상도를 더 낮춘다
   let scale = isSmall ? 0.5 : 0.6;
-  const steps = isSmall ? 110 : 170;
+  const steps = isSmall ? 96 : 170;
+  // 스크롤 신호가 들쭉날쭉해도 확대가 부드럽게 따라가도록 진행도를 보간한다
+  let progress = 0;
+  let lastW = 0, lastH = 0;
   let visible = true;
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const start = performance.now();
@@ -207,7 +210,12 @@
   let last = start;
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 모바일 주소창이 줄었다 늘었다 할 때(높이만 조금 바뀔 때)는 캔버스를 다시 만들지 않는다
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    if (lastW && cw === lastW && Math.abs(ch - lastH) < 160) return;
+    lastW = cw;
+    lastH = ch;
+    const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 2);
     canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * scale));
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * scale));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -220,7 +228,10 @@
     const intro = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(1, t / 1.1), 3);
     gl.uniform2f(u.uRes, canvas.width, canvas.height);
     gl.uniform1f(u.uTime, reduceMotion ? 0 : t);
-    gl.uniform1f(u.uProgress, Math.min(1, Math.max(0, window.heroProgress || 0)));
+    const target = Math.min(1, Math.max(0, window.heroProgress || 0));
+    progress += (target - progress) * (reduceMotion ? 1 : 0.16);
+    if (Math.abs(target - progress) < 0.0005) progress = target;
+    gl.uniform1f(u.uProgress, progress);
     gl.uniform2f(u.uPointer, pointer.x, pointer.y);
     gl.uniform1f(u.uSteps, steps);
     gl.uniform1f(u.uIntro, intro);
@@ -235,6 +246,7 @@
       if (slowFrames > 20 && scale > 0.3) {
         scale -= 0.1;
         slowFrames = 0;
+        lastW = 0;
         resize();
       }
     }

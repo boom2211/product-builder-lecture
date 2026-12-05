@@ -104,7 +104,7 @@ function observeReveals() {
 
 // 스크롤 진행도를 넘긴다: 히어로(--p, orbit.js의 heroProgress)와 오른쪽 눈금(--scroll)
 function onScroll() {
-  const range = heroEl.offsetHeight - window.innerHeight;
+  const range = heroEl.offsetHeight - viewportH;
   const heroP = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
   window.heroProgress = heroP;
   heroEl.style.setProperty('--p', heroP.toFixed(3));
@@ -114,6 +114,17 @@ function onScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   document.documentElement.style.setProperty('--scroll', max > 0 ? (window.scrollY / max).toFixed(3) : 0);
 }
+
+// 모바일 주소창 때문에 innerHeight가 스크롤 중에 바뀌어 진행도가 튀지 않도록, 화면 높이는 폭이 바뀔 때만 다시 잰다
+let viewportH = window.innerHeight;
+let viewportW = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth !== viewportW || Math.abs(window.innerHeight - viewportH) > 160) {
+    viewportW = window.innerWidth;
+    viewportH = window.innerHeight;
+    onScroll();
+  }
+});
 
 let ticking = false;
 window.addEventListener('scroll', () => {
