@@ -2,8 +2,11 @@ const tabsEl = document.getElementById('tabs');
 const listEl = document.getElementById('list');
 const countEl = document.getElementById('count');
 const totalEl = document.getElementById('total');
+const catTotalEl = document.getElementById('catTotal');
+const readoutEl = document.getElementById('readout');
 const listTitleEl = document.getElementById('listTitle');
 const themeToggle = document.getElementById('themeToggle');
+const heroEl = document.getElementById('hero');
 
 // 카테고리별 아이콘과 색상. 새 카테고리는 여기에 추가하고, 없으면 기본값을 쓴다
 const CATEGORY_STYLE = {
@@ -31,29 +34,28 @@ function escapeHtml(str) {
   }[c]));
 }
 
-function renderTabs() {
+function categoriesOf(items) {
   // CATEGORY_STYLE에 적힌 순서를 우선, 나머지는 처음 등장한 순서대로
   const known = Object.keys(CATEGORY_STYLE);
-  const categories = [...new Set(links.map((l) => l.category))]
+  return [...new Set(items.map((l) => l.category))]
     .sort((a, b) => (known.indexOf(a) + 1 || 999) - (known.indexOf(b) + 1 || 999));
+}
+
+function renderTabs() {
+  const categories = categoriesOf(links);
   const tabs = [['전체', links.length], ...categories.map((c) => [c, links.filter((l) => l.category === c).length])];
 
-  tabsEl.innerHTML = tabs.map(([name, n]) => {
-    const s = styleOf(name);
-    return `
-      <button class="cat-tile c-${s.color}" role="tab" type="button" data-cat="${escapeHtml(name)}"
-              aria-selected="${name === current}">
-        <span class="cat-icon" aria-hidden="true">${s.icon}</span>
-        <span class="cat-name">${escapeHtml(name)}</span>
-        <span class="cat-count">링크 ${n}개</span>
-      </button>
-    `;
-  }).join('');
+  tabsEl.innerHTML = tabs.map(([name, n]) => `
+    <button class="tab c-${styleOf(name).color}" role="tab" type="button" data-cat="${escapeHtml(name)}"
+            aria-selected="${name === current}">
+      <span class="tab-dot" aria-hidden="true"></span>${escapeHtml(name)}<span class="tab-count mono">${n}</span>
+    </button>
+  `).join('');
 }
 
 function renderList() {
   const items = current === '전체' ? links : links.filter((l) => l.category === current);
-  countEl.textContent = items.length;
+  countEl.textContent = String(items.length).padStart(2, '0');
   listTitleEl.textContent = current === '전체' ? '전체 링크' : current;
 
   if (!items.length) {
@@ -61,17 +63,78 @@ function renderList() {
     return;
   }
 
-  listEl.innerHTML = items.map((l) => `
-    <a class="card c-${styleOf(l.category).color}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="card-tag"><span class="dot" aria-hidden="true"></span>${escapeHtml(l.category)}</span>
+  listEl.innerHTML = items.map((l, i) => `
+    <a class="card reveal c-${styleOf(l.category).color}" style="--delay:${(i % 3) * 0.08}s"
+       href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="card-top">
+        <span class="card-tag"><span class="tab-dot" aria-hidden="true"></span>${escapeHtml(l.category)}</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </div>
       <h3 class="card-title">${escapeHtml(l.title)}</h3>
       <p class="card-desc">${escapeHtml(l.description)}</p>
-      <div class="card-meta">
-        <span class="card-source">${escapeHtml(l.source || new URL(l.url).hostname.replace(/^www\./, ''))}</span>
-        ${l.added ? `<time datetime="${escapeHtml(l.added)}">${escapeHtml(l.added.replace(/-/g, '.'))} 추가</time>` : ''}
+      <div class="card-meta mono">
+        <span>${escapeHtml(l.source || new URL(l.url).hostname.replace(/^www\./, ''))}</span>
+        ${l.added ? `<time datetime="${escapeHtml(l.added)}">${escapeHtml(l.added.replace(/-/g, '.'))}</time>` : ''}
       </div>
     </a>
   `).join('');
+
+  observeReveals();
+}
+
+// 화면에 들어온 요소에 등장 효과를 준다
+const revealObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 })
+  : null;
+
+function observeReveals() {
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+    if (revealObserver) revealObserver.observe(el);
+    else el.classList.add('is-visible');
+  });
+}
+
+// 스크롤 진행도를 CSS 변수로 넘긴다: 히어로(--p)와 오른쪽 눈금(--scroll)
+function onScroll() {
+  const heroP = Math.min(1, Math.max(0, window.scrollY / (heroEl.offsetHeight * 0.9)));
+  heroEl.style.setProperty('--p', heroP.toFixed(3));
+
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  document.documentElement.style.setProperty('--scroll', max > 0 ? (window.scrollY / max).toFixed(3) : 0);
+}
+
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { onScroll(); ticking = false; });
+}, { passive: true });
+
+// 카드 위 마우스 위치를 따라 빛이 번지게
+listEl.addEventListener('pointermove', (e) => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+});
+
+// 히어로 숫자가 0부터 올라가는 효과
+function countUp(el, target) {
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / 1200);
+    el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3)))).padStart(2, '0');
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function applyTheme(theme) {
@@ -85,15 +148,18 @@ themeToggle.addEventListener('click', () => {
   applyTheme(next);
 });
 
-applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 
 tabsEl.addEventListener('click', (e) => {
-  const tab = e.target.closest('.cat-tile');
+  const tab = e.target.closest('.tab');
   if (!tab) return;
   current = tab.dataset.cat;
   renderTabs();
   renderList();
 });
+
+onScroll();
+observeReveals();
 
 fetch('links.json')
   .then((res) => res.json())
@@ -101,6 +167,8 @@ fetch('links.json')
     // 최근에 추가한 링크가 먼저 보이도록 정렬 (같은 날짜는 파일 순서 유지)
     links = data.sort((a, b) => (b.added || '').localeCompare(a.added || ''));
     totalEl.textContent = links.length;
+    catTotalEl.textContent = categoriesOf(links).length;
+    countUp(readoutEl, links.length);
     renderTabs();
     renderList();
   })
