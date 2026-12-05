@@ -17,17 +17,18 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="orbit.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="logo" href="/"><span class="logo-dot" aria-hidden="true"></span>지혁의 AI 공부 링크 모음</a>
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>지혁의 AI 공부 링크 모음</a>
       <nav class="topbar-nav">
-        <a href="#library" class="nav-link">링크 보기</a>
+        <a href="#library" class="nav-link">링크 보기 <span aria-hidden="true">→</span></a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트 모드로 전환">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
@@ -36,56 +37,74 @@
     </div>
   </header>
 
-  <section class="hero" id="hero">
-    <div class="hero-stage" aria-hidden="true">
-      <div class="orbit">
-        <div class="halo"></div>
-        <div class="ring"></div>
-        <div class="core"></div>
-      </div>
-    </div>
+  <!-- 히어로: 스크롤하는 동안 화면에 고정되고, 고리 안으로 다가가는 연출 -->
+  <section class="hero-track" id="hero">
+    <div class="hero-sticky">
+      <canvas id="orbitCanvas" class="orbit-canvas" aria-hidden="true"></canvas>
+      <div class="hero-fade" aria-hidden="true"></div>
 
-    <div class="wrap hero-inner">
-      <h1 class="hero-title hero-title-top">AI 공부.</h1>
+      <div class="wrap hero-inner">
+        <h1 class="hero-title hero-title-top">AI 공부.</h1>
 
-      <div class="hero-readout mono" aria-hidden="true">
-        <span>Saved links</span>
-        <span>n = <strong id="readout">00</strong></span>
-      </div>
-
-      <div class="hero-bottom">
-        <div class="hero-copy">
-          <p>인스타에서 받은 AI 자료를 주제별로 정리해 두는 곳.<br>카드를 누르면 원본 자료로 이동합니다.</p>
-          <div class="hero-actions">
-            <a href="#library" class="btn btn-solid">링크 보러 가기 <span aria-hidden="true">↓</span></a>
-            <span class="btn btn-ghost mono"><strong id="total">0</strong> links · <strong id="catTotal">0</strong> topics</span>
-          </div>
+        <div class="hero-readout mono" aria-hidden="true">
+          <span>Links in orbit</span>
+          <span>n = <strong id="readout">00</strong></span>
+          <span class="readout-gap">Depth</span>
+          <span><strong id="depth">0.00</strong></span>
         </div>
-        <p class="hero-title hero-title-bottom">한 곳에.</p>
-      </div>
-    </div>
 
-    <span class="scroll-hint mono" aria-hidden="true">scroll to explore</span>
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p>인스타에서 받은 AI 자료를 주제별로 정리해 두는 곳.<br>카드를 누르면 원본 자료로 이동합니다.</p>
+            <div class="hero-actions">
+              <a href="#library" class="btn btn-solid">링크 보러 가기 <span aria-hidden="true">↓</span></a>
+              <span class="btn btn-ghost mono"><strong id="total">0</strong> links · <strong id="catTotal">0</strong> topics</span>
+            </div>
+          </div>
+          <p class="hero-title hero-title-bottom">한 곳에.</p>
+        </div>
+      </div>
+
+      <span class="scroll-hint mono" aria-hidden="true">Scroll to dive in</span>
+    </div>
   </section>
 
-  <div class="ticks" aria-hidden="true"><span class="ticks-bar" id="ticksBar"></span></div>
+  <div class="ticks" aria-hidden="true"><span class="ticks-bar"></span></div>
 
-  <main class="wrap library" id="library">
-    <div class="library-head reveal">
-      <p class="eyebrow mono">/ library</p>
-      <h2 id="listTitle">전체 링크</h2>
-      <span class="section-count mono"><strong id="count">0</strong> items</span>
+  <section class="statement">
+    <div class="wrap">
+      <h2 class="statement-title reveal">저장만 하고 잊어버린 자료,<br>이제 주제별로 꺼내 보세요.</h2>
+      <p class="statement-sub reveal" style="--delay:.1s">릴스 댓글로 받은 노션·문서·가이드 링크를 하나씩 열어 보고,<br>무엇이 담겼는지 한 줄로 정리해 두었습니다.</p>
     </div>
 
-    <div class="tabs reveal" id="tabs" role="tablist" aria-label="카테고리"></div>
+    <div class="marquee-frame wrap reveal" style="--delay:.2s">
+      <div class="marquee">
+        <p class="marquee-label">자료를 받아온 곳</p>
+        <div class="marquee-track" id="sources"></div>
+      </div>
+    </div>
+  </section>
 
-    <div class="grid" id="list" aria-live="polite"></div>
+  <main class="library" id="library">
+    <div class="wrap">
+      <div class="frame">
+        <div class="library-head reveal">
+          <p class="eyebrow mono">Library</p>
+          <h2 id="listTitle">전체 링크</h2>
+          <span class="section-count mono"><strong id="count">0</strong> items</span>
+        </div>
+
+        <div class="tabs reveal" id="tabs" role="tablist" aria-label="카테고리"></div>
+
+        <div class="grid" id="list" aria-live="polite"></div>
+      </div>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>개인 학습용으로 모은 링크입니다. 각 자료의 저작권은 원작자에게 있어요.</span>
-      <span class="mono">keep learning →</span>
+      <span class="mono">Keep learning →</span>
     </div>
   </footer>
 </body>

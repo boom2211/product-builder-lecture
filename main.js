@@ -7,6 +7,8 @@ const readoutEl = document.getElementById('readout');
 const listTitleEl = document.getElementById('listTitle');
 const themeToggle = document.getElementById('themeToggle');
 const heroEl = document.getElementById('hero');
+const depthEl = document.getElementById('depth');
+const sourcesEl = document.getElementById('sources');
 
 // 카테고리별 아이콘과 색상. 새 카테고리는 여기에 추가하고, 없으면 기본값을 쓴다
 const CATEGORY_STYLE = {
@@ -82,6 +84,13 @@ function renderList() {
   observeReveals();
 }
 
+// 자료 출처를 흐르는 띠로. 끊김 없이 돌도록 목록을 두 번 이어 붙인다
+function renderSources() {
+  const sources = [...new Set(links.map((l) => l.source).filter(Boolean))];
+  const items = sources.map((s) => `<span class="marquee-item">${escapeHtml(s)}</span>`).join('');
+  sourcesEl.innerHTML = items + items;
+}
+
 // 화면에 들어온 요소에 등장 효과를 준다
 const revealObserver = 'IntersectionObserver' in window
   ? new IntersectionObserver((entries) => {
@@ -101,10 +110,14 @@ function observeReveals() {
   });
 }
 
-// 스크롤 진행도를 CSS 변수로 넘긴다: 히어로(--p)와 오른쪽 눈금(--scroll)
+// 스크롤 진행도를 넘긴다: 히어로(--p, orbit.js의 heroProgress)와 오른쪽 눈금(--scroll)
 function onScroll() {
-  const heroP = Math.min(1, Math.max(0, window.scrollY / (heroEl.offsetHeight * 0.9)));
+  const range = heroEl.offsetHeight - window.innerHeight;
+  const heroP = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+  window.heroProgress = heroP;
   heroEl.style.setProperty('--p', heroP.toFixed(3));
+  depthEl.textContent = heroP.toFixed(2);
+  document.body.classList.toggle('past-hero', window.scrollY > heroEl.offsetHeight - 60);
 
   const max = document.documentElement.scrollHeight - window.innerHeight;
   document.documentElement.style.setProperty('--scroll', max > 0 ? (window.scrollY / max).toFixed(3) : 0);
@@ -169,6 +182,7 @@ fetch('links.json')
     totalEl.textContent = links.length;
     catTotalEl.textContent = categoriesOf(links).length;
     countUp(readoutEl, links.length);
+    renderSources();
     renderTabs();
     renderList();
   })
