@@ -349,7 +349,8 @@ body {
 }
 
 /* 문장 섹션 */
-/* 블랙홀을 통과한 뒤 화면 가운데에서 흐릿하게 나타나 또렷해지며 떠오르는 제목 (--p 0.78 → 0.92) */
+/* 블랙홀을 통과한 뒤 멀리서 작고 흐릿하게 보이다가 다가오며 커지고 또렷해지는 제목 (--p 0.78 → 0.92)
+   히어로의 줌 인 연출과 같은 방향으로 움직이게 */
 .hero-next {
   --t: clamp(0, calc((var(--p) - 0.78) * 7), 1);
   position: absolute;
@@ -360,7 +361,7 @@ body {
   text-align: center;
   opacity: var(--t);
   filter: blur(calc((1 - var(--t)) * 14px));
-  transform: translateY(calc((1 - var(--t)) * 60px));
+  transform: scale(calc(0.5 + var(--t) * 0.5));
   will-change: opacity, filter, transform;
   pointer-events: none;
 }
