@@ -20,6 +20,7 @@
   --blue: #93c5fd;
   --slate: #cbd5e1;
   --teal: #67e8f9;
+  --red: #fca5a5;
 }
 
 .c-indigo { --cat: var(--indigo); }
@@ -30,6 +31,7 @@
 .c-blue { --cat: var(--blue); }
 .c-slate { --cat: var(--slate); }
 .c-teal { --cat: var(--teal); }
+.c-red { --cat: var(--red); }
 
 * { box-sizing: border-box; }
 

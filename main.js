@@ -17,6 +17,7 @@ const CATEGORY_STYLE = {
   'Claude Code 활용': { icon: '🤖', color: 'violet' },
   'AI 도구 가이드': { icon: '🧭', color: 'teal' },
   'AI 자료 모음': { icon: '📚', color: 'blue' },
+  '보안': { icon: '🔒', color: 'red' },
   '확인 필요': { icon: '🔍', color: 'slate' }
 };
 const DEFAULT_STYLE = { icon: '🔗', color: 'teal' };

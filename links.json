@@ -126,5 +126,37 @@
     "source": "노션 자료",
     "url": "https://app.notion.com/p/3c9bc8af735e8176970bf2d6070130eb",
     "added": "2026-12-05"
+  },
+  {
+    "category": "영상 편집·생성",
+    "title": "클로드 영상편집, 필요한 무료 프로그램만",
+    "description": "클로드로 영상을 편집할 때 꼭 필요한 무료 프로그램만 골라 알려주는 릴스. 프로그램 목록은 영상 안에 나와요.",
+    "source": "비바전",
+    "url": "https://www.instagram.com/reel/DgR973GSFJk/",
+    "added": "2026-12-06"
+  },
+  {
+    "category": "영상 편집·생성",
+    "title": "클로드 코드에 귀 달기 — 이어샷(earshot)",
+    "description": "클로드가 효과음을 직접 들어 보고 장면에 맞는 걸 고르거나 새로 만들게 해 주는 무료 오픈소스 소개. 설치 명령은 댓글 요청 시 DM.",
+    "source": "40억 사장의 AI",
+    "url": "https://www.instagram.com/reel/DgR2QV4ScPV/",
+    "added": "2026-12-06"
+  },
+  {
+    "category": "영상 편집·생성",
+    "title": "클로드 영상 제작 도구 3가지 — Remotion·Manim·Blender",
+    "description": "Remotion Skills로 반듯한 영상, Manim으로 움직이는 도식, Blender MCP로 3D 장면을 말로 만드는 방법 소개.",
+    "source": "에이나우",
+    "url": "https://www.instagram.com/p/DgH42AqnX2w/",
+    "added": "2026-12-06"
+  },
+  {
+    "category": "보안",
+    "title": "바이브코딩 앱, 보안 점검 5가지",
+    "description": "SQL 인젝션, 무차별 대입, 비밀번호 해시, 파일 업로드 검증, npm audit까지 출시 전에 확인할 보안 체크리스트.",
+    "source": "자바투파트너스",
+    "url": "https://www.instagram.com/reel/Df9hLEaSUkR/",
+    "added": "2026-12-06"
   }
 ]
