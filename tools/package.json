@@ -1,0 +1,8 @@
+{
+  "name": "ai-study-links-tools",
+  "private": true,
+  "description": "사이트 배포 전 검사용 Playwright 스크립트",
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

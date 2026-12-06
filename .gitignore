@@ -1,0 +1,5 @@
+# 설치된 라이브러리
+node_modules/
+
+# 맥 시스템 파일
+.DS_Store
