@@ -91,9 +91,9 @@ body {
   inset: 0 0 auto;
   z-index: 20;
   color: #fafaf9;
-  background: rgba(17, 15, 13, 0.55);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(17, 15, 13, 0.5);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
   border-bottom: 1px solid rgba(250, 250, 249, 0.08);
 }
 
@@ -309,12 +309,7 @@ body {
 }
 
 @media (max-width: 767px) {
-  /* 모바일은 움직이는 블랙홀 위에서 매 프레임 다시 계산되는 블러·그림자를 뺀다 */
-  .topbar {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(17, 15, 13, 0.88);
-  }
+  /* 모바일은 움직이는 블랙홀 위에서 매 프레임 다시 그려지는 큰 제목 그림자를 뺀다 (헤더 유리 효과는 PC와 동일) */
   .hero-title { text-shadow: none; }
   /* 설명 문구가 밝은 원반과 겹치지 않게 블랙홀을 위로 올리고, 글자 뒤를 살짝 어둡게 */
   .orbit-canvas { top: -16%; height: 116%; }
