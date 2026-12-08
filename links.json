@@ -158,5 +158,37 @@
     "source": "자바투파트너스",
     "url": "https://www.instagram.com/reel/Df9hLEaSUkR/",
     "added": "2026-12-06"
+  },
+  {
+    "category": "AI 도구 가이드",
+    "title": "Codex 101 — 데스크톱 앱부터 CLI까지 코덱스 실무 가이드",
+    "description": "OpenAI 코덱스 설치·요금제·앱 화면부터 터미널 명령어, codex doctor 네트워크 진단까지 매일 업데이트되는 실무 가이드.",
+    "source": "swhan0329",
+    "url": "https://swhan0329.github.io/codex-101/#s6",
+    "added": "2026-12-08"
+  },
+  {
+    "category": "영상 편집·생성",
+    "title": "챗GPT x 캡컷으로 영상편집 자동화하는 세팅법",
+    "description": "챗GPT 데스크톱 앱에 캡컷 플러그인을 연결해 촬영본과 대본만 주면 내 스타일대로 컷·자막·효과음을 편집하게 만드는 세팅 가이드.",
+    "source": "노션 자료",
+    "url": "https://zircon-yard-378.notion.site/GPT-x-417eaba9e47c81adb504d4bb166a41ec",
+    "added": "2026-12-08"
+  },
+  {
+    "category": "Claude Code 활용",
+    "title": "클로드로 전문가가 만든 것 같은 웹사이트 만드는 법",
+    "description": "디자인 스킬 3종(emil-design-eng·impeccable·design-taste-frontend)과 Playwright·Figma MCP를 설치해, 밋밋한 템플릿 대신 전문가 느낌의 웹사이트를 만드는 5단계 가이드.",
+    "source": "게으른 빌더",
+    "url": "https://lazyowen.com/guides/claude-designer-kill",
+    "added": "2026-12-08"
+  },
+  {
+    "category": "Claude Code 활용",
+    "title": "클로드 코드로 비싼 사이트 화면 효과 내는 4가지",
+    "description": "리퀴드 로고·리퀴드 글래스 JS·셰이더 그라디언트·리액트 스리 파이버까지 무료 오픈소스 효과 4가지를 사이트 종류별로 골라 설치·다듬는 방법.",
+    "source": "HANIEE_IM",
+    "url": "https://hani.nioh.cloud/guides/claude-code-site-effects",
+    "added": "2026-12-08"
   }
 ]
